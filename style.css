@@ -80,11 +80,11 @@ header ul {
     translate: 0 0;
 }
 
-@media screen and (min-width: 768px ) {
+@media screen and (min-width: 768.1px ) {
     header ul {
         opacity: 1 !important;
         visibility: visible !important;
-        pointer-events: all;
+        pointer-events: all!important;
         translate: 0 0 !important;
     }
 }
@@ -156,10 +156,8 @@ header .active:not(:has( ~ li > a:hover )) a {
 
 .landing {
     min-height: 100dvh;
-    display: flex;
-    place-items: center;
-    position: relative;
-    overflow: hidden;
+    display: grid;
+    justify-content: flex-start;
 }
 
 /* Overlay */
@@ -176,34 +174,61 @@ header .active:not(:has( ~ li > a:hover )) a {
     padding: var(--div-block-padding);
 }
 
-.text.disappear {
-    animation: disappear .800ms;
-}
+.landing .text {
+    grid-area: stack;
 
-@keyframes disappear {
-    to {
-        filter: brightness(20%);
+    & h2 , & p {
+        transition: opacity 650ms ease-in;
     }
 }
 
-@keyframes appear-from-left {
+.landing .text:not(.active) {
+    z-index: -5;
+    translate: 101vw 0;
+
+    & h2 , & p {
+        animation: disappear 200ms;
+        opacity: 0;
+    }
+}
+
+.landing .text:not(.active):has(+ .active) {
+    translate: -101vw 0;
+}
+
+.text.active {
+    z-index: 2;
+
+    & h2 , & p {
+        animation: appear 650ms forwards;
+    }
+}
+
+.text.active.disappear :where(h2 , p) {
+    animation: disappear 400ms;
+}
+
+@keyframes appear {
     from {
-        translate: -101vw 0;
+        opacity: 0;
+        translate: 0 3rem;
     } to {
+        opacity: 1;
         translate: 0 0;
     }
 }
-
-@keyframes appear-from-right {
-    from {
-        translate: 101vw 0;
-    } to {
+@keyframes disappear {
+    to {
+        opacity: 0;
+        translate: 0 3rem;
+    } from {
+        opacity: 1;
         translate: 0 0;
     }
 }
 
 .landing div {
-    width: 50dvw;
+    width: 53dvw;
     padding: var(--div-block-padding);
     padding-left: var(--padding-l-r-div);
     & h2 {
@@ -228,6 +253,7 @@ header .active:not(:has( ~ li > a:hover )) a {
     max-width: 101dvw;
     object-fit: cover;
     filter: brightness(45%);
+    transition: filter 350ms ease-in-out;
 }
 
 .landing i {
@@ -254,11 +280,11 @@ header .active:not(:has( ~ li > a:hover )) a {
 }
 
 .bul {
+    display: none;
     position: absolute;
     bottom: 2%;
     left: 50%;
     transform: translateX(-50%);
-    display: flex;
     list-style: none;
     z-index: 50;
     gap: 1rem;
@@ -285,7 +311,7 @@ header .active:not(:has( ~ li > a:hover )) a {
     h2 {
         display: block;
         text-transform: uppercase;
-        font-size: clamp(1.2rem,5vw,3rem);
+        font-size: clamp(1.4rem,5vw,3rem);
         text-align: center;
         font-weight: 400;
         position: relative;
@@ -318,7 +344,7 @@ header .active:not(:has( ~ li > a:hover )) a {
         color: var(--h3-color);
         text-align: center;
         font-weight: 400;
-        font-size: clamp(.7rem,3vw,1.2rem);
+        font-size: clamp(.9rem,3vw,1.2rem);
     }
 }
 
@@ -393,6 +419,9 @@ header .active:not(:has( ~ li > a:hover )) a {
         }
         i {
             display: none;
+        }
+        .bul {
+            display: flex;
         }
     }
 
@@ -524,7 +553,7 @@ header .active:not(:has( ~ li > a:hover )) a {
 
 .inf {
     background-color: white;
-    height: 8rem;
+    height: 48%;
     scale: 1 0;
     transition: scale .2s .01s;
     transform-origin: bottom;
@@ -676,7 +705,7 @@ header .active:not(:has( ~ li > a:hover )) a {
     }
     p {
         color: var(--h3-color);
-        width: clamp(6rem, 41vw, 30rem);
+        width: clamp(6rem, 54vw, 30rem);
         margin-inline: auto;
         text-align: center;
     }
